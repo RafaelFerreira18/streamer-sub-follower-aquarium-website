@@ -1,0 +1,45 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquário de Subs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="aquario">
+        <div class="agua"></div>
+        <div class="peixes-container" id="peixes"></div>
+    </div>
+
+    <!-- Configuração (ocultar no OBS) -->
+    <div id="config">
+        <h3>⚙️ Configuração do Aquário</h3>
+        
+        <div class="config-section">
+            <h4>📡 Método 1: Streamlabs Socket (Recomendado)</h4>
+            <input type="text" id="socketToken" placeholder="Socket API Token do Streamlabs">
+            <button onclick="conectarStreamlabs()">🔌 Conectar Streamlabs</button>
+            <a href="https://streamlabs.com/dashboard#/settings/api-settings" target="_blank">
+                → Pegar token aqui
+            </a>
+        </div>
+
+        <div class="config-section">
+            <h4>➕ Adicionar Manualmente</h4>
+            <input type="text" id="manualUsername" placeholder="Nome do usuário">
+            <button onclick="adicionarManual()">➕ Adicionar Peixe</button>
+        </div>
+
+        <div class="config-section">
+            <button onclick="testarPeixe()">🧪 Testar Peixe</button>
+            <button onclick="limparAquario()">🗑️ Limpar Aquário</button>
+        </div>
+
+        <p id="status">❌ Desconectado</p>
+        <p id="contador-info">🐠 Peixes no aquário: <span id="contador">0</span></p>
+    </div>
+
+    <!-- Streamlabs Socket -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+
+</body></html>
